@@ -11,6 +11,7 @@ function rebuildCars() {
 const methodOf = m => String(m.method_label || m.method || "Q-Learning tabulaire").slice(0, 60);
 function descOf(c) {
   if (c.house) return HOUSE_DESC;
+  if (c.model.tech) return String(c.model.tech);
   const m = c.model, h = m.hyperparameters || {}, t = m.test || {}, b = m.grid.bins;
   const sees = m.features === "local" ? "vitesse, marge d'élan, bosse derrière / devant, place dans la vallée" : "position x et vitesse (apprend les circuits par cœur)";
   const pct = v => Math.round(Number(v) * 100) + " %";

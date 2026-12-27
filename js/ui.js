@@ -37,7 +37,7 @@ function renderCars() {
     const o = odds[j];
     return `<div class="car"><div class="badge${hs(c)}" style="background:${c.color}">${j + 1}</div>
       <div><input value="${esc(CARS[j].r.name)}" data-cid="${c.id}" aria-label="Nom du pilote ${j + 1}" maxlength="22">
-        <div class="small">${esc(c.nick)}${c.imported ? " · modèle importé" : ""} · arrive ${Math.round(o.fin * 100)} % du temps${o.mean ? " · " + secs(o.mean) + " en moyenne" : ""}</div>
+        <div class="small">${esc(c.nick)}${c.imported || c.model?.importedLabel ? " · modèle importé" : ""} · arrive ${Math.round(o.fin * 100)} % du temps${o.mean ? " · " + secs(o.mean) + " en moyenne" : ""}</div>
         <details><summary>Fiche technique du modèle</summary>${esc(descOf(c))}</details></div>
       <div class="odds"><b class="num">×${o.win.toFixed(2).replace(".", ",")}</b><div class="num">podium ×${o.podium.toFixed(2).replace(".", ",")}</div></div></div>`;
   }).join("") : `<div class="small" style="padding:10px 0">Aucune voiture en course : remets des pilotes en course dans « Gérer les pilotes ».</div>`;
