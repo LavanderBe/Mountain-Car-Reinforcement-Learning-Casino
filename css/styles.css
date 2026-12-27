@@ -1,0 +1,156 @@
+/* VOICE: a festive night at the casino racetrack, playful but tidy and readable from a projector.
+   IDEA: a green felt betting table with a live tote board; the race itself is the centrepiece.
+   PICTURE: the circuit drawn as a night landscape of hills with five tilted cars racing to a chequered flag.
+   COLOUR and TYPE: deep felt green, gold accent, chip white; car colours blue, orange, pink, yellow, silver. Racing Sans One + Barlow.
+   LAYOUT: race band first, then cars with odds and the betting slip side by side, then results and standings. */
+:root{color-scheme:dark;--felt:#0c4430;--felt2:#0f5239;--deep:#082e21;--line:#1f6b4d;--ink:#f4f1e6;--mute:#b9cfc2;--gold:#f2c14e;--gold2:#ffdd85;--red:#ff6b5e;--ok:#7be0a6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--felt);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Racing Sans One",Barlow,sans-serif;font-weight:400;line-height:1.05;margin:0}
+h2{font-size:30px;color:var(--gold)}h3{font-size:21px}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+button,select,input{font:inherit;font-size:16px;color:var(--ink);background:var(--deep);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:8px 12px}
+button{cursor:pointer;font-weight:600}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.gold{background:var(--gold);color:#1f1600;border-color:var(--gold)}.gold:hover{background:var(--gold2)}button:disabled{opacity:.45;cursor:not-allowed}
+.small{font-size:13px;color:var(--mute)}.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+table{width:100%;border-collapse:collapse}th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}th{font-size:13px;color:var(--mute);font-weight:600}td.r,th.r{text-align:right}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;color:var(--mute);font-size:13px}.stack td:empty{display:none}}
+/* VERSION « CIRQUE » (fichier séparé ; la version classique n'a pas ce bloc)
+   VOICE: a circus big top turned casino: festive and animated, but light and easy to read from a projector.
+   IDEA: the betting table under a red and white tent; cars are playing cards, odds and balances are poker chips.
+   PICTURE: the race in the ring under a light striped tent, velvet-red hills, gold track, the house car in rainbow colours.
+   COLOUR: ivory card-stock ground, circus red bands and accents, gold for chips and lights, near-black ink.
+   TYPE: Rye for the poster titles, Barlow for everything to read. LAYOUT: same grid as the classic version. */
+:root[data-skin=cirque]{--felt:#fff6e8;--felt2:#ffffff;--deep:#fdecdc;--line:#e6c9ab;--ink:#2a0a0f;--mute:#6b4045;--gold:#c8102e;--gold2:#9e0b22;--red:#b3261e;--ok:#12773b;--rouge:#c8102e;--rouge2:#8a0a17;--or:#f2b630;color-scheme:light}
+:root[data-skin=cirque] .small{font-size:14px}
+:root[data-skin=cirque] h1,:root[data-skin=cirque] h2,:root[data-skin=cirque] .clock,:root[data-skin=cirque] .badge,:root[data-skin=cirque] .step .p,:root[data-skin=cirque] #go{font-family:Rye,"Racing Sans One",serif;font-weight:400}
+:root[data-skin=cirque] h2{font-size:30px;color:var(--rouge)}
+:root[data-skin=cirque] h2[data-suit]::before{content:attr(data-suit) "\00a0";color:var(--ink);display:inline-block;transition:transform .3s}
+:root[data-skin=cirque] h2[data-suit]:hover::before{transform:rotate(-15deg) scale(1.25)}
+:root[data-skin=cirque] h3{font-family:Barlow,sans-serif;font-weight:700;font-size:20px}
+:root[data-skin=cirque] button{transition:transform .12s,background .15s}
+:root[data-skin=cirque] button:not(:disabled):hover{transform:translateY(-1px);background:#fbdcc2}
+:root[data-skin=cirque] button:not(:disabled):active{transform:translateY(1px)}
+:root[data-skin=cirque] .gold{background:var(--rouge);color:#fff;border-color:var(--rouge)}
+:root[data-skin=cirque] .gold:not(:disabled):hover{background:var(--rouge2)}
+.tent{position:relative;height:46px;background:repeating-linear-gradient(90deg,var(--rouge) 0 44px,#fff 44px 88px);border-bottom:4px solid var(--or)}
+.tent::after{content:"";position:absolute;left:0;right:0;top:100%;height:22px;margin-top:4px;background:radial-gradient(circle at 22px 0,var(--rouge) 20px,transparent 21px) 0 0/88px 22px repeat-x,radial-gradient(circle at 22px 0,#fff 20px,transparent 21px) 44px 0/88px 22px repeat-x;transform-origin:top;animation:cqSway 3s ease-in-out infinite}
+:root[data-skin=cirque] .top{padding-top:40px;display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:16px 28px}
+:root[data-skin=cirque] .ttl{position:relative;padding:18px 24px 16px;background:var(--rouge);border:3px solid var(--or);border-radius:16px;box-shadow:0 5px 0 var(--rouge2)}
+:root[data-skin=cirque] .ttl::before,:root[data-skin=cirque] .ttl::after{content:"";position:absolute;left:14px;right:14px;height:8px;background:radial-gradient(circle at 8px 4px,#fffbe0 0 3px,transparent 3.5px) 0 0/32px 8px repeat-x,radial-gradient(circle at 24px 4px,var(--or) 0 3px,transparent 3.5px) 0 0/32px 8px repeat-x;animation:cqChase .9s steps(2) infinite}
+:root[data-skin=cirque] .ttl::before{top:-5px}:root[data-skin=cirque] .ttl::after{bottom:-5px;animation-direction:reverse}
+:root[data-skin=cirque] .top h1{font-size:clamp(30px,4.4vw,50px);color:#fff}
+:root[data-skin=cirque] .top h1 b{color:var(--or)}
+:root[data-skin=cirque] .ttl .small{color:#ffe9d6}
+:root[data-skin=cirque] .chip{background:#fff;border:2px dashed var(--rouge)}
+.hand{position:relative;height:96px;width:240px;justify-self:center}
+.pc{position:absolute;bottom:0;left:var(--x);width:50px;height:70px;background:#fff;border:1px solid #dcc6a3;border-radius:7px;color:#16090b;transform:rotate(var(--r));transform-origin:50% 120%;display:grid;place-items:center;box-shadow:0 3px 0 rgba(0,0,0,.18);animation:cqDeal .7s cubic-bezier(.2,.9,.3,1.3) calc(var(--i) * .12s) backwards;transition:transform .25s}
+.pc:hover{transform:rotate(var(--r)) translateY(-12px)}
+.pc b{position:absolute;top:3px;left:6px;font:700 15px/1 Barlow,sans-serif}.pc i{font-style:normal;font-size:28px;line-height:1}.pc.red{color:var(--rouge)}
+.pk{position:absolute;bottom:var(--y);left:var(--x);width:52px;height:52px;border-radius:50%;background:radial-gradient(circle,var(--c) 0 13px,#fff 13px 15px,var(--c) 15px 19px,transparent 19.5px),repeating-conic-gradient(#fff 0 15deg,var(--c) 15deg 45deg);box-shadow:inset 0 0 0 2px rgba(0,0,0,.2),0 3px 0 rgba(0,0,0,.25);animation:cqSpin var(--s) linear infinite}
+@media(max-width:1020px){.hand{display:none}:root[data-skin=cirque] .top{grid-template-columns:minmax(0,1fr) auto}}
+@media(max-width:700px){:root[data-skin=cirque] .top{grid-template-columns:minmax(0,1fr)}}
+:root[data-skin=cirque] .stage{background:var(--rouge);border-block:4px solid var(--or)}
+:root[data-skin=cirque] .stage .controls label{color:#fff4e6;font-weight:600;font-size:14px}
+:root[data-skin=cirque] .stage #banner{color:#fff;font-size:18px;transform-origin:left center}
+:root[data-skin=cirque] #banner.pop{animation:cqPop .5s ease-out}
+:root[data-skin=cirque] .fig{border:4px solid var(--or);box-shadow:0 0 0 4px #fff;background:#fff6e8}
+:root[data-skin=cirque] .clock{color:var(--rouge2);text-shadow:0 0 6px #fff,0 0 2px #fff}
+:root[data-skin=cirque] .live{background:rgba(255,255,255,.93);border:2px solid var(--or);color:var(--ink)}
+:root[data-skin=cirque] #go{font-size:18px;background:var(--or);color:var(--ink);border:3px solid #fff;box-shadow:0 5px 0 #9a6a00;animation:cqGo 1.6s ease-in-out infinite}
+:root[data-skin=cirque] #go:not(:disabled):hover{background:#ffc94d}
+:root[data-skin=cirque] #go:disabled{animation:none}
+.count{position:absolute;inset:0;display:none;place-items:center;pointer-events:none;z-index:2}
+.count.on{display:grid}
+.count span{font:400 clamp(56px,11vw,120px)/1 Rye,"Racing Sans One",serif;color:var(--rouge);-webkit-text-stroke:3px #fff;paint-order:stroke;text-shadow:0 6px 0 var(--or);animation:cqCount .5s cubic-bezier(.2,.9,.3,1.4) both}
+.confetti{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2}
+.confetti i{position:absolute;top:-16px;width:8px;height:14px;border-radius:2px;animation:cqFall var(--d) cubic-bezier(.3,.1,.6,1) var(--w) forwards}
+:root[data-skin=cirque] .car{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 4px 0 #ecd6bd;grid-template-columns:50px minmax(0,1fr) auto;animation:cqCard .5s cubic-bezier(.2,.9,.3,1.2) backwards;transition:transform .2s}
+:root[data-skin=cirque] .car:hover{transform:translateY(-3px)}
+:root[data-skin=cirque] .car:nth-child(2){animation-delay:.05s}:root[data-skin=cirque] .car:nth-child(3){animation-delay:.1s}:root[data-skin=cirque] .car:nth-child(4){animation-delay:.15s}:root[data-skin=cirque] .car:nth-child(5){animation-delay:.2s}:root[data-skin=cirque] .car:nth-child(6){animation-delay:.25s}:root[data-skin=cirque] .car:nth-child(7){animation-delay:.3s}:root[data-skin=cirque] .car:nth-child(n+8){animation-delay:.35s}
+:root[data-skin=cirque] .car input{color:var(--ink);font-size:17px}
+:root[data-skin=cirque] .car input:hover,:root[data-skin=cirque] .car input:focus{background:var(--deep);border-color:var(--line)}
+:root[data-skin=cirque] .badge{width:46px;height:62px;border-radius:7px;border:3px solid #fff;outline:1px solid var(--line);font-size:21px;color:#14090b;display:grid;grid-template-rows:1fr auto;place-items:center;padding:4px 0 5px}
+:root[data-skin=cirque] .badge::after{content:"♠";font:16px/1 Barlow,sans-serif}
+:root[data-skin=cirque] .car:nth-child(4n+2) .badge::after{content:"♥"}:root[data-skin=cirque] .car:nth-child(4n+3) .badge::after{content:"♦"}:root[data-skin=cirque] .car:nth-child(4n+4) .badge::after{content:"♣"}
+:root[data-skin=cirque] .odds{display:grid;justify-items:center;gap:3px}
+:root[data-skin=cirque] .odds b{display:grid;place-items:center;width:74px;height:74px;border-radius:50%;font:700 15px/1 Barlow,sans-serif;color:var(--ink);background:radial-gradient(circle,#fff 0 26px,var(--rouge) 26px 28px,#fff 28px 30px,transparent 30.5px),repeating-conic-gradient(var(--rouge) 0 20deg,#fff 20deg 40deg);box-shadow:inset 0 0 0 3px var(--rouge2),0 3px 0 rgba(0,0,0,.18);animation:cqChip .8s cubic-bezier(.2,.9,.3,1.2) backwards}
+:root[data-skin=cirque] .odds div{font-weight:600}
+:root[data-skin=cirque] .prow .bal{display:inline-block;color:var(--rouge)}
+:root[data-skin=cirque] .prow .bal::before{content:"";display:inline-block;width:16px;height:16px;margin-right:6px;vertical-align:-3px;border-radius:50%;background:radial-gradient(circle,var(--rouge) 0 4px,transparent 4.5px),repeating-conic-gradient(#fff 0 30deg,var(--rouge) 30deg 60deg);box-shadow:0 0 0 1px var(--rouge)}
+:root[data-skin=cirque] .prow.up .bal{animation:cqUp 1s ease-out}:root[data-skin=cirque] .prow.down .bal{animation:cqDown 1s ease-out}
+:root[data-skin=cirque] .brow{background:#fff;border:2px dashed var(--rouge);border-radius:12px;padding:10px 12px;margin-top:10px}
+:root[data-skin=cirque] .brow.new{animation:cqDrop .55s cubic-bezier(.2,.9,.3,1.4) both}
+:root[data-skin=cirque] .brow.editing{background:#fff3d6}
+:root[data-skin=cirque] .imp{background:#fff;border:2px dashed var(--rouge)}
+:root[data-skin=cirque] .imp h3{color:var(--rouge)}
+:root[data-skin=cirque] .step{position:relative;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 4px 0 #ecd6bd;animation:cqFlip .7s cubic-bezier(.2,.9,.3,1.2) .25s backwards}
+:root[data-skin=cirque] .step:nth-child(2){animation-delay:0s}:root[data-skin=cirque] .step:nth-child(3){animation-delay:.5s}
+:root[data-skin=cirque] .step .p{color:var(--rouge)}
+:root[data-skin=cirque] .step::before,:root[data-skin=cirque] .step::after{content:"♥";position:absolute;font-size:15px;color:var(--rouge)}
+:root[data-skin=cirque] .step::before{left:8px;top:6px}:root[data-skin=cirque] .step::after{right:8px;bottom:6px;transform:rotate(180deg)}
+:root[data-skin=cirque] .hs{background:linear-gradient(90deg,#ff2d55,#ff9f1c,#ffe14d,#4cd964,#2fa8ff,#8e5cff,#ff2d55) 0 0/60px 100% repeat-x!important;animation:cqRain .8s linear infinite,cqPulse .5s ease-in-out infinite;box-shadow:0 0 0 1px #fff,0 0 8px 2px rgba(255,190,60,.9)}
+:root[data-skin=cirque] .step.hs{background:linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,#ff2d55,#ff9f1c,#ffe14d,#4cd964,#2fa8ff,#8e5cff,#ff2d55) 0 0/200px 100% border-box!important;border:4px solid transparent!important;animation:cqFlip .7s cubic-bezier(.2,.9,.3,1.2) .25s backwards,cqRain2 1s linear infinite;box-shadow:0 0 14px 2px rgba(255,190,60,.8)}
+@keyframes cqSway{50%{transform:scaleY(1.12)}}
+@keyframes cqChase{to{background-position:32px 0,32px 0}}
+@keyframes cqDeal{from{transform:translate(80px,40px) rotate(0);opacity:0}}
+@keyframes cqSpin{to{transform:rotate(360deg)}}
+@keyframes cqGo{50%{transform:scale(1.04)}}
+@keyframes cqPop{from{transform:scale(1.25)}}
+@keyframes cqCount{from{transform:scale(2.4);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes cqFall{to{transform:translate(var(--dx),var(--fy)) rotate(var(--rot))}}
+@keyframes cqCard{from{opacity:0;transform:translateY(14px) rotate(-1.5deg)}}
+@keyframes cqChip{from{transform:rotate(-220deg) scale(.5);opacity:0}}
+@keyframes cqUp{0%{transform:scale(1.4);color:var(--ok)}}
+@keyframes cqDown{0%{transform:scale(.85);color:var(--red)}}
+@keyframes cqDrop{from{opacity:0;transform:translateY(-18px) scale(.95)}}
+@keyframes cqFlip{from{opacity:0;transform:perspective(600px) rotateY(90deg)}}
+@keyframes cqRain{to{background-position:60px 0}}
+@keyframes cqRain2{to{background-position:0 0,200px 0}}
+@keyframes cqPulse{50%{opacity:.55}}
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;padding:18px max(4vw,16px) 0}
+.top h1{font-size:clamp(34px,5vw,52px);color:var(--ink)}.top h1 b{color:var(--gold);font-weight:400}
+.chips{display:flex;gap:10px;flex-wrap:wrap}.chip{background:var(--deep);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px}.chip b{color:var(--gold)}
+.stage{background:linear-gradient(#06231a,#0a3a29 70%,var(--felt));border-block:1px solid var(--line)}
+.fig{position:relative;height:clamp(230px,34vw,380px);border-radius:16px;overflow:hidden;background:#071f17;border:1px solid var(--line)}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%}
+.hud{position:absolute;left:12px;top:10px;right:12px;display:flex;justify-content:space-between;gap:10px;pointer-events:none;font-weight:600}
+.clock{font-family:"Racing Sans One";font-size:clamp(22px,3vw,34px);color:var(--gold)}
+.live{background:rgba(4,22,16,.78);border:1px solid var(--line);border-radius:12px;padding:6px 10px;font-size:13px;min-width:170px}
+@media(max-width:560px){.live{font-size:11px;min-width:0;padding:4px 6px}.clock{font-size:20px}#trackInfo{display:none}}
+.live div{display:flex;gap:8px;align-items:center;white-space:nowrap}.dot{width:10px;height:10px;border-radius:50%;flex:none}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px;margin-top:14px;align-items:end}
+.controls label{display:grid;gap:4px;font-size:13px;color:var(--mute)}
+#banner{margin-top:12px;min-height:26px;font-weight:600;color:var(--gold2)}
+.duo{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px}@media(max-width:900px){.duo{grid-template-columns:minmax(0,1fr)}}
+.cars{display:grid;gap:10px;margin-top:12px}
+.car{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--felt2);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.badge{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-family:"Racing Sans One";font-size:22px;color:#10140f}
+.car input{min-height:36px;padding:4px 8px;width:100%;max-width:220px;background:transparent;border-color:transparent;font-weight:700}.car input:hover,.car input:focus{border-color:var(--line);background:var(--deep)}
+.car .who{font-weight:700}.car details{font-size:13px;color:var(--mute)}.car summary{cursor:pointer;color:var(--mute)}
+.odds{text-align:right}.odds b{font-family:"Racing Sans One";font-size:24px;color:var(--gold)}.odds div{font-size:12px;color:var(--mute)}
+.prow{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.prow input{min-height:40px;padding:6px 8px;font-weight:600}.prow .bal{font-weight:700;color:var(--gold);white-space:nowrap}.prow .bal span{color:var(--mute);font-weight:400}
+.prow button,.brow button{min-height:40px;padding:6px 10px;font-size:14px}.danger{border-color:var(--red);color:var(--red)}
+.betf{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr) minmax(0,1fr) minmax(0,.8fr);gap:8px;margin-top:12px}
+.betf select,.betf input{width:100%;min-height:42px;padding:6px 8px}.betf button{grid-column:span 2}
+#bMsg{min-height:20px;margin-top:6px}#bMsg.err{color:var(--red)}#bMsg.okm{color:var(--ok)}
+.brow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.brow.editing{background:rgba(242,193,78,.08)}.brow .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:520px){.prow{grid-template-columns:minmax(0,1fr) auto auto}.prow .bal{grid-column:1/-1;order:-1}.betf{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.brow{grid-template-columns:minmax(0,1fr)}}
+.addp{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.addp input{flex:1 1 160px}
+.imp{margin-top:16px;background:var(--deep);border:1px dashed var(--gold);border-radius:14px;padding:12px 14px}.imp h3{color:var(--gold)}
+.impRow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.impRow select{flex:1 1 200px}.impRow input{flex:1 1 220px;padding:9px 8px}
+#impMsg{margin-top:8px;min-height:20px}#impMsg.err{color:var(--red)}#impMsg.okm{color:var(--ok)}
+.imp .lbl{align-self:center;font-weight:600}#rosterCount{margin-top:12px;color:var(--gold);font-weight:600}
+.rrow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.rrow .dot{width:14px;height:14px}.rrow.off .rinfo,.rrow.off .dot{opacity:.5}.rrow .acts{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap}
+.rrow button,.imp .impRow button{min-height:38px;padding:5px 10px;font-size:13px}
+.res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}@media(max-width:900px){.res{grid-template-columns:minmax(0,1fr)}}
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end;margin:14px 0}
+.step{background:var(--felt2);border:1px solid var(--line);border-radius:12px 12px 0 0;text-align:center;padding:10px 6px}
+.step .p{font-family:"Racing Sans One";font-size:28px;color:var(--gold)}.step .n{font-weight:700}
+.win{color:var(--ok)}.lose{color:var(--red)}
+.hist{max-height:260px;overflow:auto;font-size:14px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin-top:12px}.rules p{margin:.3em 0;color:var(--mute)}.rules b{color:var(--ink)}

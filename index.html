@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr" data-skin="cirque">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mountain Car Casino cirque</title>
+<meta name="claude:search" content="Casino de courses de voitures Mountain Car pour une équipe : chaque membre a sa voiture pilotée par son propre modèle d'apprentissage par renforcement. Les joueurs misent des jetons fictifs sur le gagnant ou le podium, choisissent le circuit et l'état de la piste, regardent la course animée puis encaissent leurs gains. Version cirque : chapiteau rouge et blanc, fond ivoire, voitures en cartes à jouer, cotes sur des jetons de poker, compte à rebours, confettis, et la voiture de la Maison qui brille aux couleurs de l'arc-en-ciel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Racing+Sans+One&family=Rye&family=Barlow:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/styles.css">
+<script src="js/table-labels.js"></script>
+</head>
+<body>
+
+<div class="tent" aria-hidden="true"></div>
+<header class="top wrap">
+  <div class="ttl"><h1>Mountain Car <b>Casino</b></h1><div class="small">Courses de voitures pilotées par apprentissage par renforcement · jetons fictifs, aucun argent réel</div></div>
+  <div class="hand" aria-hidden="true">
+    <span class="pc" style="--x:10px;--r:-16deg;--i:0"><b>A</b><i>♠</i></span><span class="pc red" style="--x:40px;--r:-5deg;--i:1"><b>K</b><i>♥</i></span>
+    <span class="pc red" style="--x:70px;--r:6deg;--i:2"><b>Q</b><i>♦</i></span><span class="pc" style="--x:100px;--r:17deg;--i:3"><b>J</b><i>♣</i></span>
+    <span class="pk" style="--x:150px;--y:0;--c:#c8102e;--s:7s"></span><span class="pk" style="--x:176px;--y:14px;--c:#151515;--s:9s"></span><span class="pk" style="--x:162px;--y:36px;--c:#1f6fd1;--s:6s"></span>
+  </div>
+  <div class="chips"><span class="chip">Course n° <b id="raceNo">1</b></span><span class="chip">Banque : <b id="bankTxt" class="num">0</b> jetons</span></div>
+</header>
+
+<section class="band stage">
+  <div class="wrap">
+    <div class="fig" id="fig"><canvas id="cv"></canvas><div class="count" id="count" aria-hidden="true"></div><div class="confetti" id="confetti" aria-hidden="true"></div>
+      <div class="hud"><div><div class="clock num" id="clock">0,00 s</div><div class="small" id="trackInfo"></div></div><div class="live" id="live"></div></div>
+    </div>
+    <div class="controls">
+      <label>Circuit<select id="circuitSel"></select></label>
+      <label>État de la piste<select id="condSel"><option value="0">Sèche (pas de frottement)</option><option value="0.005">Humide (frottement léger)</option><option value="0.01">Pluie (frottement fort)</option></select></label>
+      <label>Vitesse du replay<select id="speedSel"><option value="1">×1 (temps réel)</option><option value="2" selected>×2</option><option value="4">×4</option><option value="8">×8</option></select></label>
+      <button id="newRandom">Tirer un circuit aléatoire</button>
+      <button id="go" class="gold">Valider les paris et lancer la course</button>
+    </div>
+    <div id="banner"></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap duo">
+    <div>
+      <h2 data-suit="♠">Les voitures et leurs cotes</h2>
+      <div class="small" id="oddsNote">Cotes calculées en simulant 24 courses sur ce circuit.</div>
+      <div class="cars" id="cars"></div>
+      <div class="imp"><h3>Gérer les pilotes</h3>
+        <div class="small">Chaque camarade lance son « kit pilote » sur Colab et t'envoie son fichier <code>pilote_….json</code>. Tu peux en choisir plusieurs d'un coup : un fichier au nom d'un pilote déjà présent remplace son ancien modèle, un nouveau nom ajoute une voiture (10 pilotes au maximum, plus la Maison).</div>
+        <div class="impRow"><label for="impFile" class="lbl">Importer des modèles :</label><input type="file" id="impFile" accept=".json,application/json" multiple aria-label="Fichiers pilote .json à importer"></div>
+        <div id="impMsg" class="small" role="status"></div>
+        <div id="rosterCount" class="small"></div>
+        <div id="roster"></div>
+        <div class="impRow"><button id="offDefaults" type="button">Retirer de la course les modèles de départ</button><button id="restoreRoster" type="button" class="danger">Remettre les pilotes de départ</button></div>
+        <input type="file" id="impOne" accept=".json,application/json" hidden></div>
+    </div>
+    <div>
+      <h2 data-suit="♥">Les joueurs</h2>
+      <div class="small">Ajoute, renomme, recharge ou supprime un joueur. Chacun commence avec 1 000 jetons.</div>
+      <div id="plist" style="margin-top:6px"></div>
+      <form class="addp" id="addForm"><input id="newName" placeholder="Nom du nouveau joueur" maxlength="20" aria-label="Nom du nouveau joueur"><button type="submit">Ajouter un joueur</button></form>
+      <h2 style="margin-top:28px" data-suit="♦">Les paris de la course</h2>
+      <div class="small">« Gagnant » paie la cote gagnant, « Podium » (top 3) la cote podium. Un joueur peut placer plusieurs paris ; ils restent modifiables jusqu'au départ.</div>
+      <form class="betf" id="betForm">
+        <select id="bPlayer" aria-label="Joueur"></select>
+        <select id="bCar" aria-label="Voiture"></select>
+        <select id="bType" aria-label="Type de pari"><option value="win">Gagnant</option><option value="podium">Podium</option></select>
+        <input id="bAmt" type="number" min="10" step="10" value="100" aria-label="Mise en jetons">
+        <button type="submit" class="gold" id="bSubmit">Ajouter le pari</button>
+        <button type="button" id="bCancel" hidden>Annuler la modification</button>
+      </form>
+      <div id="bMsg" class="small" role="status"></div>
+      <div id="slip"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="background:var(--deep)">
+  <div class="wrap res">
+    <div><h2 data-suit="♣">Résultats de la course</h2><div id="podium" class="small" style="margin-top:10px">Aucune course pour l'instant : choisis un circuit, place les paris et lance la course.</div><table id="resTable" class="stack"></table><div id="payouts" style="margin-top:12px"></div></div>
+    <div>
+      <h2 data-suit="♠">Championnat des pilotes</h2><div class="small">Points : 10, 8, 6, 5, 4, 3, 2 selon la place ; 0 si la voiture n'arrive pas.</div>
+      <table id="champ" class="stack"></table>
+      <h3 style="margin-top:22px">Classement des joueurs</h3><table id="players" class="stack"></table>
+      <h3 style="margin-top:22px">Historique des courses</h3><div class="hist" id="hist"></div>
+      <h3 style="margin-top:22px">Paris réglés</h3><div class="hist" id="betHist"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button id="reset">Nouvelle partie (tout remettre à zéro)</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap"><h2 data-suit="♥">Comment ça marche</h2>
+    <div class="rules">
+      <div><h3>Les voitures</h3><p>Chaque membre de l'équipe a sa voiture, pilotée par <b>son propre modèle</b> : Q-Learning avec le « kit pilote », ou une autre méthode avec le « kit universel » (SARSA, planification, évolution, réseau de neurones…). Tous utilisent le même moteur et la même forme de fichier. <b>La Maison</b> suit la règle physique « pousser dans le sens de la vitesse ». Dans « Gérer les pilotes », on importe les fichiers des membres (le même nom remplace l'ancien modèle), on retire une voiture de la course ou on la supprime.</p></div>
+      <div><h3>Les cotes</h3><p>Avant chaque course, le casino simule 24 courses avec des départs légèrement différents. La cote vaut 0,92 ÷ probabilité de gagner (ou de finir sur le podium), entre ×1,10 et ×30. La course réelle utilise un nouveau départ tiré au hasard.</p></div>
+      <div><h3>La course</h3><p>Même physique que <code>MountainCar-v0</code>, étendue à n'importe quel circuit : moteur 0,001, gravité 0,0025 × pente, vitesse max 0,07. Une étape = 1/30 s. Sur piste humide ou sous la pluie, un frottement freine les voitures : les modèles, entraînés sur piste sèche, y perdent leur avantage.</p></div>
+      <div><h3>Les gains</h3><p>Un joueur peut placer plusieurs paris, sans dépasser son solde ; ils restent modifiables ou supprimables jusqu'au départ. Les mises sont retirées au lancement. Pari gagnant : mise × cote ; égalité à l'arrivée : gain partagé. Tout est en jetons fictifs : chaque joueur commence avec 1 000 jetons et peut être rechargé de 500.</p></div>
+    </div>
+  </div>
+</section>
+
+<script src="js/engine.js"></script>
+<script src="js/data.js"></script>
+<script src="js/state.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/drawing.js"></script>
+<script src="js/race.js"></script>
+<script src="js/events.js"></script>
+<script src="js/pilots.js"></script>
+</body>
+</html>
